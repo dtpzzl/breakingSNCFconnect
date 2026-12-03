@@ -30,6 +30,8 @@ input{font:inherit}
 .guide .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .guide .legend span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .guide .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.guide .credit{font-size:12px;color:#5b6577;margin:12px 0 0}
+.guide .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .guide small{display:block;font-size:12px;line-height:1.45;color:#5b6577}
 .phone{width:390px;height:844px;border-radius:54px;background:var(--black);padding:11px;box-shadow:0 30px 80px rgba(12,19,31,.35),0 0 0 2px #2a3240 inset;flex:none}
 .app{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);isolation:isolate}

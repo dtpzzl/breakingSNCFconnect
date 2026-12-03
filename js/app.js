@@ -556,7 +556,7 @@ function vAccount(){
       <button class="li" data-a="addTrav">${I.plusc}<div><b>Ajouter un voyageur</b><small>Adulte, enfant, bébé, animal…</small></div></button></div>
     <div class="box"><h3>Paiement & préférences</h3>
       <button class="li" data-a="toast" data-msg="Moyens de paiement (simulé)">${I.wallet}<div><b>Visa •••• 4242</b><small>Paiement en 1 clic</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>
-      <button class="li" data-a="toast" data-msg="Placement préféré : fenêtre (simulé)">${I.seat}<div><b>Placement préféré</b><small>Fenêtre · voiture calme</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>
+      <button class="li" data-a="toast" data-msg="Placement préféré : fenêtre, salle haute (simulé)">${I.seat}<div><b>Placement préféré</b><small>Fenêtre · salle haute</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>
       <button class="li" data-a="toast" data-msg="Notifications activées : voie, retard, suppression">${I.bell}<div><b>Notifications</b><small>Voie affichée, retard, suppression</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>
     </div>
     <div class="box"><button class="li" data-a="reset">${I.reset}<div><b>Réinitialiser la démo</b><small>Voyageurs et voyages d'origine</small></div></button></div>
