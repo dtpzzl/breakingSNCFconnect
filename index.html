@@ -391,7 +391,8 @@ input{font:inherit}
    tuiles voyageurs et attributs en rectangles à angles arrondis
    ========================================================= */
 .app{font-size:14px}
-.scroll{padding-bottom:96px}
+.scroll{padding-bottom:88px}
+.notab .scroll{padding-bottom:14px}
 .hdr{padding:46px 18px 12px 20px;border-bottom-right-radius:44px}
 .logo .tg{height:26px}
 .logo .pill{width:48px;height:25px;border-radius:13px}
@@ -618,6 +619,42 @@ input{font:inherit}
 .seg button i{width:8px;height:8px;margin-bottom:2px}
 .toast{font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:12px;bottom:88px}
 .logo .concept{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8FA0B8;margin-top:4px}
+/* V3 — tuiles voyageurs claires, 2 tuiles sur l'accueil, heures sur 2 lignes, plage de dates */
+.travs{overflow:visible;scroll-snap-type:none}
+.travs .tv{flex:1 1 0;width:auto;min-width:0}
+.tv{background:#fff;color:var(--ink);outline:0;border:1.5px solid var(--line);transition:opacity .2s,border-color .2s,box-shadow .2s}
+.tv.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.tv.off{opacity:.6}
+.tv .chk{background:var(--blue);color:#fff}
+.tv.off .chk{background:#fff;border:1.5px solid #B9C0CB}
+.tv .edit{color:var(--ink3)}
+.tv .av{color:var(--ink2)}
+.pl.card{background:#EDF1F6;color:var(--ink)}
+.pl.type{color:var(--ink2);border-color:#CDD3DC}
+.tv.add{border:1.5px dashed #B9C0CB;color:var(--ink2);background:transparent;box-shadow:none}
+.tv.add b{color:var(--ink);font-weight:600}
+.tv.add small{font-size:10.5px;color:var(--blue-d)}
+.trow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.trow-m{flex:1;display:flex;align-items:center;gap:10px;padding:8px 0;min-width:0}
+.trow-m div{min-width:0}
+.trow-m b{display:block;font-size:13.5px;font-weight:600}
+.trow-m small{display:block;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #B9C0CB;display:grid;place-items:center;color:#fff;flex:none}
+.trow .chk .ic{width:13px;height:13px;stroke-width:3;opacity:0}
+.trow.on .chk{background:var(--blue);border-color:var(--blue)}
+.trow.on .chk .ic{opacity:1}
+.trow-e{width:32px;height:32px;display:grid;place-items:center;color:var(--ink3)}
+.trow-e .ic{width:18px;height:18px}
+.hrs{display:grid;grid-template-columns:62px repeat(5,1fr);gap:6px 5px;align-items:center}
+.hrs .hl{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.hrs .opt{justify-content:center;padding:5px 0}
+.chips.g3{display:grid;grid-template-columns:repeat(3,1fr)}
+.chips.g3 .opt{flex-direction:column;align-items:flex-start;gap:0;line-height:1.2;padding:5px 9px}
+.cal{column-gap:0}
+.cal button.rg{background:#DCE8F7;border-radius:0}
+.cal button.rs{border-radius:9px 0 0 9px}
+.cal button.re{border-radius:0 9px 9px 0}
+.tk-route .mid em{font-style:normal;font-weight:700;font-size:11px;margin-top:3px;padding:1px 7px;border-radius:5px;background:rgba(255,255,255,.2)}
 @media (max-width:760px){.hdr{padding-top:calc(14px + env(safe-area-inset-top))}.topbar{padding-top:calc(12px + env(safe-area-inset-top))}}
 </style>
 </head>
@@ -834,7 +871,7 @@ const TYPES = {
   adulte:{label:'Adulte', age:'28–59 ans'}, jeune:{label:'Jeune', age:'12–27 ans'}, senior:{label:'Senior', age:'60 ans et +'},
   enfant:{label:'Enfant', age:'4–11 ans'}, bebe:{label:'Bébé', age:'0–3 ans'}, animal:{label:'Animal', age:'chien, chat…'}
 };
-const STATUS_GV = { voyageur:{label:'Voyageur', cls:'voy'}, gv:{label:'Grand Voyageur', short:'Grand Voy.', cls:'gv'}, club:{label:'Le Club', cls:'club'} };
+const STATUS_GV = { gv:{label:'Grand Voyageur', short:'Grand Voy.', cls:'gv'}, club:{label:'Le Club', cls:'club'} };
 
 /* Prix simulés (déterministes) */
 function basePrice(t, date, cls){
@@ -867,12 +904,12 @@ const groupPrice = (tvs, t, date, cls) => tvs.reduce((s, tv) => s + fareFor(tv, 
    ========================================================= */
 const DEFAULT_TRAVELERS = [
   {id:'t1', name:'Louis',  type:'adulte', card:'avantage-adulte', status:'club',     velo:false, pmr:false},
-  {id:'t2', name:'Manon',  type:'adulte', card:'avantage-adulte', status:'voyageur', velo:true,  pmr:false},
-  {id:'t3', name:'Eliott', type:'jeune',  card:'max-jeune',       status:null,       velo:false, pmr:false},
+  {id:'t2', name:'Marion', type:'adulte', card:'avantage-adulte', status:null,       velo:true,  pmr:false},
+  {id:'t3', name:'Camille', type:'jeune',  card:'max-jeune',       status:null,       velo:false, pmr:false},
 ];
 const store = {
-  get(){ try { return JSON.parse(localStorage.getItem('sncfc-maquette-v1')) || {}; } catch(e){ return {}; } },
-  set(v){ try { localStorage.setItem('sncfc-maquette-v1', JSON.stringify(v)); } catch(e){} }
+  get(){ try { return JSON.parse(localStorage.getItem('sncfc-maquette-v2')) || {}; } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem('sncfc-maquette-v2', JSON.stringify(v)); } catch(e){} }
 };
 const saved = store.get();
 const now0 = new Date();
@@ -881,7 +918,7 @@ if (defTime > 21){ defTime = 8; defDate = addDays(TODAY,1); }
 
 const S = {
   view:'home', stack:[],
-  travelers: saved.travelers || structuredClone(DEFAULT_TRAVELERS),
+  travelers: (saved.travelers || structuredClone(DEFAULT_TRAVELERS)).map(t => ({...t, status: STATUS_GV[t.status] ? t.status : null})),
   selected: new Set(saved.selected || ['t1','t2']),
   bought: saved.bought || [],
   removed: saved.removed || [],
@@ -894,10 +931,10 @@ const persist = () => store.set({travelers:S.travelers, selected:[...S.selected]
 function makeLeg(id, from, to, date, t, cls, pax, pref){
   const h = hash(id + t.num + date);
   const voiture = cls === 1 ? 1 + (h % 3) : 4 + (h % 5);
-  let place = 11 + (h % 80); let k = 0;
+  let place = voiture*100 + 11 + (h % 52); let k = 0;   // numérotation TGV INOUI : 1er chiffre = voiture
   const seats = pax.map(p => {
     if (p.type === 'bebe' || p.type === 'animal') return {tid:p.id, name:p.name, type:p.type, place:null, voiture};
-    const s = {tid:p.id, name:p.name, type:p.type, voiture, place: place + (pref === 'side' ? k : k*4)}; k++; return s;
+    const s = {tid:p.id, name:p.name, type:p.type, voiture, place: place + (pref === 'side' ? k : k*3)}; k++; return s;
   });
   return {id, from, to, date, dep:t.dep, arr:t.arr, num:t.num, type:'TGV INOUI', cls, seats, voie:voieFor(from, h), src:!!t.src};
 }
@@ -979,6 +1016,27 @@ function travCard(tv, opts={}){
     <span class="av">${I.user}</span><span class="nm">${esc(tv.name || 'Voyageur')}</span>${pills(tv)}</div>`;
 }
 
+function homeTravs(){
+  const sel = S.travelers.filter(t => S.selected.has(t.id)), rest = S.travelers.filter(t => !S.selected.has(t.id));
+  const shown = [...sel, ...rest].slice(0, 2);
+  const hidden = S.travelers.length - shown.length;
+  const hiddenSel = sel.filter(t => !shown.includes(t)).length;
+  return shown.map(tv => travCard(tv)).join('') +
+    `<button class="tv add" data-a="${hidden ? 'travList' : 'addTrav'}">${I.plusc}<span>${hidden ? `<b>+${hidden} voyageur${hidden>1?'s':''}</b>${hiddenSel ? `<br><small>${hiddenSel} sélectionné${hiddenSel>1?'s':''}</small>` : ''}<br>Bébé, animal…` : 'Voyageur,<br>Bébé,<br>Animal…'}</span></button>`;
+}
+function travRow(t){
+  const on = S.selected.has(t.id);
+  return `<div class="trow ${on ? 'on' : ''}"><button class="trow-m" data-a="toggleTravL" data-id="${t.id}"><span class="chk">${I.check}</span><div><b>${esc(t.name)}</b><small>${TYPES[t.type].label}${CARDS[t.card] ? ' · ' + CARDS[t.card].label : ''}${t.status ? ' · ' + STATUS_GV[t.status].label : ''}${t.velo ? ' · Vélo' : ''}${t.pmr ? ' · Fauteuil' : ''}</small></div></button><button class="trow-e" data-a="editTrav" data-id="${t.id}" aria-label="Modifier ${esc(t.name)}">${I.more}</button></div>`;
+}
+function sheetTravList(){
+  const n = S.selected.size;
+  const body = `<p class="hint" style="margin-top:0">Cochez les voyageurs de ce trajet.</p>${S.travelers.map(travRow).join('')}
+    <button class="li" data-a="addTrav">${I.plusc}<div><b>Ajouter un voyageur</b><small>Adulte, enfant, bébé, animal…</small></div></button>
+    <button class="cta" style="width:100%;margin:12px 0 0" data-a="closeSheet">Valider · ${n} voyageur${n>1?'s':''}</button>`;
+  if ($('#sheet').classList.contains('on') && S.sheetCtx && S.sheetCtx.list) $('#shb').innerHTML = body;
+  else { openSheet('Voyageurs', body); S.sheetCtx = {list:true}; }
+}
+
 function tripCard(tr, past=false){
   const out = tr.legs[0], ret = tr.legs[1];
   const d = parseISO(out.date);
@@ -1016,9 +1074,7 @@ function vHome(){
       <button class="swap" data-a="swap" aria-label="Inverser départ et arrivée">${I.swap}</button>
     </div>
     ${r && r.note ? `<p class="note">${I.info}${r.note}</p>` : ''}
-    <div class="travs" id="travs">${S.travelers.map(tv => travCard(tv)).join('')}
-      <button class="tv add" data-a="addTrav">${I.plusc}<span>Voyageur,<br>Bébé,<br>Animal,<br>…</span></button>
-    </div>
+    <div class="travs" id="travs">${homeTravs()}</div>
     <button class="cta" data-a="search" ${n ? '' : 'disabled'}>${I.search}${s.to ? `Rechercher · ${n} voyageur${n>1?'s':''}` : 'Où allez-vous ?'}</button>
     <section class="mv">
       <div class="mv-h"><h2 class="ttl">Mes voyages</h2><button class="link" data-a="go" data-to="trips">Tout voir${I.chev}</button></div>
@@ -1239,16 +1295,20 @@ function sheetDate(k){
 function renderDateSheet(open){
   const c = S.sheetCtx; const min = c.k === 'out' ? TODAY : S.search.date;
   const first = parseISO(TODAY); first.setDate(first.getDate() - ((first.getDay()+6)%7));
+  const rs = c.k === 'ret' ? S.search.date : c.date, re = c.k === 'ret' ? c.date : S.search.ret;
   let cells = ['L','M','M','J','V','S','D'].map(d => `<span class="h">${d}</span>`).join('');
   for (let i = 0; i < 42; i++){
     const d = new Date(first); d.setDate(first.getDate()+i); const id = iso(d);
     if (d.getDate() === 1 && i > 0) cells += `<span class="m">${MONL[d.getMonth()]} ${d.getFullYear()}</span>` + '<span></span>'.repeat((d.getDay()+6)%7);
-    cells += `<button data-a="calDay" data-d="${id}" class="${id === c.date ? 'on' : ''} ${id === TODAY ? 'td' : ''}" ${id < min ? 'disabled' : ''}>${d.getDate()}</button>`;
+    let cls = id === TODAY ? 'td' : '';
+    if (rs && re && rs < re && id >= rs && id <= re) cls += id === rs ? ' on rs' : id === re ? ' on re' : ' rg';
+    else if (id === c.date) cls += ' on';
+    cells += `<button data-a="calDay" data-d="${id}" class="${cls}" ${id < min ? 'disabled' : ''}>${d.getDate()}</button>`;
   }
   const head = `<span class="m">${MONL[first.getMonth()]} ${first.getFullYear()}</span>`;
-  const times = ['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00'];
+  const rows = [['Matin', ['06:00','07:00','08:00','09:00','10:00']], ['Après-midi', ['12:00','14:00','16:00','18:00','20:00']]];
   const body = `<div class="cal">${head}${cells}</div>
-    <div class="sec">À partir de</div><div class="chips">${times.map(t => `<button class="opt ${t === c.time ? 'on' : ''}" data-a="calTime" data-t="${t}">${hm(t)}</button>`).join('')}</div>
+    <div class="sec">À partir de</div><div class="hrs">${rows.map(([l, ts]) => `<span class="hl">${l}</span>${ts.map(t => `<button class="opt ${t === c.time ? 'on' : ''}" data-a="calTime" data-t="${t}">${hm(t)}</button>`).join('')}`).join('')}</div>
     <button class="cta" style="width:100%;margin:14px 0 0" data-a="calOk">Valider · ${dayLabel(c.date)}, ${hm(c.time)}</button>
     ${c.k === 'ret' ? `<button class="cta ghost" style="width:100%;margin:8px 0 0" data-a="calOneWay">Aller simple (sans retour)</button>` : ''}`;
   if (open) openSheet(c.k === 'out' ? 'Date de l’aller' : 'Date du retour', body);
@@ -1264,18 +1324,17 @@ function sheetTrav(id){
 function renderTravSheet(open){
   const t = S.sheetCtx.trav; const human = !['animal','bebe'].includes(t.type);
   const cards = Object.entries(CARDS).filter(([,c]) => c.for.includes(t.type));
-  const body = `<label class="fld"><span class="sec" style="display:block;margin-top:4px">${t.type === 'animal' ? 'Nom de l’animal' : 'Prénom'}</span><input id="tvName" value="${esc(t.name)}" placeholder="${t.type === 'animal' ? 'Ex. Pixel' : 'Ex. Camille'}" maxlength="18" autocomplete="off"></label>
-    <div class="sec">Profil</div><div class="chips">${Object.entries(TYPES).map(([k,v]) => `<button class="opt ${t.type===k?'on':''}" data-a="tvType" data-v="${k}">${v.label} <small>${v.age}</small></button>`).join('')}</div>
+  const body = `<label class="fld"><span class="sec" style="display:block;margin-top:4px">${t.type === 'animal' ? 'Nom de l’animal' : 'Prénom'}</span><input id="tvName" value="${esc(t.name)}" placeholder="${t.type === 'animal' ? 'Ex. Pixel' : 'Ex. Lucas'}" maxlength="18" autocomplete="off"></label>
+    <div class="sec">Profil</div><div class="chips g3">${Object.entries(TYPES).map(([k,v]) => `<button class="opt ${t.type===k?'on':''}" data-a="tvType" data-v="${k}">${v.label} <small>${v.age}</small></button>`).join('')}</div>
     ${cards.length ? `<div class="sec">Carte ou abonnement</div><div class="chips"><button class="opt ${!t.card?'on':''}" data-a="tvCard" data-v="">Aucune</button>${cards.map(([k,c]) => `<button class="opt ${t.card===k?'on':''}" data-a="tvCard" data-v="${k}">${c.max ? I.pct : I.card}${c.label.replace('Carte ','').replace('Abonnement ','')}</button>`).join('')}</div>` : ''}
     ${human ? `<div class="sec">Statut Grand Voyageur</div><div class="chips"><button class="opt ${!t.status?'on':''}" data-a="tvStatus" data-v="">Aucun</button>${Object.entries(STATUS_GV).map(([k,v]) => `<button class="opt ${t.status===k?'on':''}" data-a="tvStatus" data-v="${k}">${I.star}${v.label}</button>`).join('')}</div>
     <div class="sec">Options</div><div class="chips"><button class="opt ${t.velo?'on':''}" data-a="tvOpt" data-v="velo">${I.bike}Vélo</button><button class="opt ${t.pmr?'on':''}" data-a="tvOpt" data-v="pmr">${I.wheel}Fauteuil roulant</button></div>` : `<p class="hint">${t.type === 'bebe' ? 'Voyage gratuit sur les genoux d’un adulte (moins de 4 ans).' : 'Petit animal transporté dans un sac ou panier. Tarif simulé.'}</p>`}
-    <div class="sec">Aperçu</div><div class="prev">${travCard({...t, name: t.name || TYPES[t.type].label}, {static:true})}</div>
     <button class="cta" style="width:100%;margin:14px 0 0" data-a="tvSave">${S.sheetCtx.edit ? 'Enregistrer' : 'Ajouter le voyageur'}</button>
     ${S.sheetCtx.edit ? `<button class="cta ghost danger" style="width:100%;margin:8px 0 0" data-a="tvDel">${I.trash}Supprimer</button>` : ''}`;
   if (open){ openSheet(S.sheetCtx.edit ? 'Modifier le voyageur' : 'Ajouter un voyageur', body); }
   else { const sc = $('#shb').scrollTop; $('#shb').innerHTML = body; $('#shb').scrollTop = sc; }
   const inp = $('#tvName');
-  inp.addEventListener('input', () => { S.sheetCtx.trav.name = inp.value; const p = $('.prev'); if (p) p.innerHTML = travCard({...S.sheetCtx.trav, name: inp.value || TYPES[t.type].label}, {static:true}); });
+  inp.addEventListener('input', () => { S.sheetCtx.trav.name = inp.value; });
 }
 
 /* =========================================================
@@ -1321,7 +1380,7 @@ function renderTicket(){
       <p>${sub}</p>
       <div class="tk-route">
         <div class="e">${late ? `<s>${hm(leg.dep)}</s>` : ''}<b>${hm(dep)}</b><span>${leg.from}</span></div>
-        <div class="mid">${I.train}TGV INOUI<br>${leg.num}</div>
+        <div class="mid">${I.train}TGV INOUI ${leg.num}<em>${dur(toMin(leg.arr) - toMin(leg.dep))}</em></div>
         <div class="e">${late ? `<s>${hm(leg.arr)}</s>` : ''}<b>${hm(arr)}</b><span>${leg.to}</span></div>
       </div>
     </div>
@@ -1391,6 +1450,8 @@ const A = {
   calOneWay: () => { S.search.ret = null; closeSheet(); render(); },
   toggleTrav: d => { S.selected.has(d.id) ? S.selected.delete(d.id) : S.selected.add(d.id); persist(); render(); },
   addTrav: () => sheetTrav(null),
+  travList: () => sheetTravList(),
+  toggleTravL: d => { S.selected.has(d.id) ? S.selected.delete(d.id) : S.selected.add(d.id); persist(); render(); sheetTravList(); },
   editTrav: d => sheetTrav(d.id),
   tvType: d => { const t = S.sheetCtx.trav; t.type = d.v; if (t.card && !CARDS[t.card].for.includes(d.v)) t.card = null; if (['animal','bebe'].includes(d.v)){ t.status = null; t.velo = false; t.pmr = false; } renderTravSheet(); },
   tvCard: d => { S.sheetCtx.trav.card = d.v || null; renderTravSheet(); },
@@ -1457,7 +1518,7 @@ const A = {
     if (BASE.some(t => t.id === d.id)) S.removed.push(d.id); else S.bought = S.bought.filter(t => t.id !== d.id);
     persist(); closeSheet(); S.stack = []; S.view = 'trips'; render('back'); toast('Voyage annulé · remboursement en cours');
   },
-  reset: () => { try { localStorage.removeItem('sncfc-maquette-v1'); } catch(e){} location.reload(); },
+  reset: () => { try { localStorage.removeItem('sncfc-maquette-v2'); } catch(e){} location.reload(); },
 };
 
 document.addEventListener('click', e => {
