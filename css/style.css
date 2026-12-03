@@ -684,17 +684,19 @@ input{font:inherit}
 .travs .tv.add.cmp .ic{width:26px;height:26px}
 .tv.add b{display:block;font-size:13px}
 .tv.add small{display:block}
-/* 3–4 tuiles : taille du texte et pictogrammes conservés, seules les marges se compressent */
-.travs:has(> .tv:nth-child(4)) .tv:not(.add){padding-left:1px;padding-right:1px}
+/* 3–4 tuiles : la tuile garde sa marge ; seules les étiquettes d'attributs se resserrent
+   (marge interne, écart pictogramme–texte, approche), taille du texte et pictogrammes conservés */
 .travs:has(> .tv:nth-child(4)) .pl{padding:0 2px;gap:2px;justify-content:center}
-.travs:has(> .tv:nth-child(4)) .pl.max{letter-spacing:-.2px}
 .travs:has(> .tv:nth-child(5)){gap:4px}
 .travs:has(> .tv:nth-child(5)) .tv.add.cmp{flex-basis:38px;font-size:10px}
+.travs:has(> .tv:nth-child(5)) .pl{padding:0 1px;letter-spacing:-.3px}
+.travs:has(> .tv:nth-child(5)) .pl.max{padding:0;gap:1.5px;letter-spacing:-.6px}
 .travs-w{container-type:inline-size}
 @container (max-width:380px){
-  .travs:has(> .tv:nth-child(5)){gap:3px;padding-left:8px;padding-right:8px}
+  .travs:has(> .tv:nth-child(5)){gap:2px;padding-left:8px;padding-right:8px}
+  .travs:has(> .tv:nth-child(5)) .tv:not(.add){padding-left:4px;padding-right:4px}
   .travs:has(> .tv:nth-child(5)) .tv.add.cmp{flex-basis:36px;padding-left:0;padding-right:0;font-size:9.5px}
-  .travs:has(> .tv:nth-child(5)) .pl{padding:0 1px}
-  .travs:has(> .tv:nth-child(5)) .pl.max{letter-spacing:-.35px}
+  .travs:has(> .tv:nth-child(5)) .pl{padding:0;gap:1.5px;letter-spacing:-.35px}
+  .travs:has(> .tv:nth-child(5)) .pl.max{gap:1px;letter-spacing:-.7px}
 }
 @media (max-width:760px){.hdr{padding-top:calc(14px + env(safe-area-inset-top))}.topbar{padding-top:calc(12px + env(safe-area-inset-top))}}
