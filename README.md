@@ -14,6 +14,7 @@ Sans dépendance ni build : ouvrir `index.html` dans un navigateur (fonctionne a
 index.html       structure de la page (cadre, guide, conteneurs)
 css/style.css    styles — blocs dans l'ordre de la cascade, media query mobile en dernier
 js/app.js        données, rendu des écrans, feuilles, billet, actions
+favicon.svg      favicon (+ favicon-32.png, apple-touch-icon.png en repli)
 docs/            captures d'écran
 ```
 
