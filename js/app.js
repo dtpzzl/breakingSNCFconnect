@@ -187,13 +187,13 @@ const CARDS = {
   'avantage-adulte': {label:'Carte Avantage Adulte', short:'Adulte',  for:['adulte']},
   'avantage-senior': {label:'Carte Avantage Senior', short:'Senior',  for:['senior']},
   'liberte':         {label:'Carte Liberté',         short:'Liberté', for:['jeune','adulte','senior']},
-  'max-jeune':       {label:'Abonnement MAX JEUNE',  short:'MAX JEUNE', for:['jeune'], max:true},
+  'max-jeune':       {label:'Abonnement MAX JEUNE',  short:'Max', for:['jeune'], max:true},
 };
 const TYPES = {
   adulte:{label:'Adulte', age:'28–59 ans'}, jeune:{label:'Jeune', age:'12–27 ans'}, senior:{label:'Senior', age:'60 ans et +'},
   enfant:{label:'Enfant', age:'4–11 ans'}, bebe:{label:'Bébé', age:'0–3 ans'}, animal:{label:'Animal', age:'chien, chat…'}
 };
-const STATUS_GV = { gv:{label:'Grand Voyageur', short:'Grand Voy.', cls:'gv'}, club:{label:'Le Club', cls:'club'} };
+const STATUS_GV = { gv:{label:'Grand Voyageur', short:'GV', cls:'gv'}, club:{label:'Le Club', cls:'club'} };
 
 /* Prix simulés (déterministes) */
 function basePrice(t, date, cls){
@@ -324,7 +324,7 @@ function pills(tv){
   const c = CARDS[tv.card];
   if (c && c.max) out.push(`<span class="pl max">${I.pct}${c.short}</span>`);
   else if (c) out.push(`<span class="pl card">${I.card}${c.short}</span>`);
-  else out.push(`<span class="pl type">${TYPES[tv.type].label}${tv.type==='adulte'||tv.type==='jeune'||tv.type==='senior' ? ' · sans carte' : ''}</span>`);
+  else out.push(`<span class="pl type">${TYPES[tv.type].label}${tv.type==='adulte'||tv.type==='jeune'||tv.type==='senior' ? '<span class="nc"> · sans carte</span>' : ''}</span>`);
   if (tv.status) out.push(`<span class="pl ${STATUS_GV[tv.status].cls}">${I.star}${STATUS_GV[tv.status].short || STATUS_GV[tv.status].label}</span>`);
   if (tv.velo) out.push(`<span class="pl velo">${I.bike}Vélo</span>`);
   if (tv.pmr) out.push(`<span class="pl pmr">${I.wheel}Fauteuil</span>`);

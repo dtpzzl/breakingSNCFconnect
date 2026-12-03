@@ -24,6 +24,7 @@ input{font:inherit}
 .guide .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--night);color:var(--cyan);padding:5px 10px;border-radius:999px}
 .guide h1{font-size:28px;line-height:1.15;margin:14px 0 8px;font-weight:800}
 .guide p{font-size:14.5px;line-height:1.5;color:#364152;margin:0 0 14px}
+.guide h2{font-size:15px;font-weight:800;margin:4px 0 8px}
 .guide ol{margin:0 0 18px;padding-left:20px;font-size:14px;line-height:1.5;color:#2a3546}
 .guide li{margin-bottom:8px}
 .guide .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
@@ -684,19 +685,16 @@ input{font:inherit}
 .travs .tv.add.cmp .ic{width:26px;height:26px}
 .tv.add b{display:block;font-size:13px}
 .tv.add small{display:block}
-/* 3–4 tuiles : la tuile garde sa marge ; seules les étiquettes d'attributs se resserrent
-   (marge interne, écart pictogramme–texte, approche), taille du texte et pictogrammes conservés */
-.travs:has(> .tv:nth-child(4)) .pl{padding:0 2px;gap:2px;justify-content:center}
+/* 3–4 tuiles : la tuile garde sa marge ; les étiquettes d'attributs ont une marge interne réduite
+   (libellés courts : GV, Max), taille du texte et pictogrammes conservés */
+.travs:has(> .tv:nth-child(4)) .pl{padding:0 4px;gap:3px;justify-content:center}
+.travs:has(> .tv:nth-child(4)) .pl .nc{display:none}  /* contour sans pictogramme = sans carte */
 .travs:has(> .tv:nth-child(5)){gap:4px}
 .travs:has(> .tv:nth-child(5)) .tv.add.cmp{flex-basis:38px;font-size:10px}
-.travs:has(> .tv:nth-child(5)) .pl{padding:0 1px;letter-spacing:-.3px}
-.travs:has(> .tv:nth-child(5)) .pl.max{padding:0;gap:1.5px;letter-spacing:-.6px}
 .travs-w{container-type:inline-size}
 @container (max-width:380px){
-  .travs:has(> .tv:nth-child(5)){gap:2px;padding-left:8px;padding-right:8px}
+  .travs:has(> .tv:nth-child(5)){gap:3px;padding-left:8px;padding-right:8px}
   .travs:has(> .tv:nth-child(5)) .tv:not(.add){padding-left:4px;padding-right:4px}
   .travs:has(> .tv:nth-child(5)) .tv.add.cmp{flex-basis:36px;padding-left:0;padding-right:0;font-size:9.5px}
-  .travs:has(> .tv:nth-child(5)) .pl{padding:0;gap:1.5px;letter-spacing:-.35px}
-  .travs:has(> .tv:nth-child(5)) .pl.max{gap:1px;letter-spacing:-.7px}
 }
 @media (max-width:760px){.hdr{padding-top:calc(14px + env(safe-area-inset-top))}.topbar{padding-top:calc(12px + env(safe-area-inset-top))}}
