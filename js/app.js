@@ -564,15 +564,20 @@ function vAccount(){
   </div>`;
 }
 
-/* Jauge fidélité. Seuils statut publiés par SNCF : Grand Voyageur 1 500, Le Club 2 200 points Statut. */
+/* Fidélité : points Prime (nombre seul) et jauge points Statut.
+   Seuils publiés par SNCF : Grand Voyageur 1 500, Le Club 2 200 points Statut. */
 const fmt = n => Number(n).toLocaleString('fr-FR');
-const PTS = { statut: 5240, statutMax: 6000, gv: 1500, club: 2200 };
+const PTS = { prime: 11240, statut: 5240, statutMax: 6000, gv: 1500, club: 2200 };
 function gauges(){
   const pc = v => Math.min(100, v / PTS.statutMax * 100).toFixed(1) + '%';
-  return `<div class="pts">
-      <div class="pt-r"><span><b>${fmt(PTS.statut)}</b> Points Statut</span></div>
-      <div class="bar"><i style="width:${pc(PTS.statut)}"></i><em style="left:${pc(PTS.gv)}"></em><em style="left:${pc(PTS.club)}"></em></div>
-      <div class="mk"><small class="c" style="left:${pc(PTS.gv)}">GV ${fmt(PTS.gv)}</small><small style="left:${pc(PTS.club)}">Le Club ${fmt(PTS.club)}</small></div>
+  return `<div class="fid">
+      <div class="fid-c"><span>Points Prime</span><b>${fmt(PTS.prime)}</b></div>
+      <div class="fid-c"><span>Points Statut</span><b>${fmt(PTS.statut)}</b>
+        <div class="fid-g">
+          <small class="f1" style="left:${pc(PTS.gv)}">Grand Voyageur</small>
+          <small class="f2" style="left:${pc(PTS.club)}">Le Club</small>
+          <div class="fid-bar"><i style="width:${pc(PTS.statut)}"></i><em class="f1" style="left:${pc(PTS.gv)}"></em><em class="f2" style="left:${pc(PTS.club)}"></em></div>
+        </div></div>
     </div>`;
 }
 
