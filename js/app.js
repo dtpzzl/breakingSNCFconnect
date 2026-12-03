@@ -79,10 +79,10 @@ const PLC = {
   fenetre:{label:'Fenêtre', min:1, ic: sv('<path d="M2 4.5v15" stroke-width="2.4"/><rect x="5" y="8" width="8" height="8" rx="1.8" fill="currentColor"/><rect x="14.5" y="8" width="8" height="8" rx="1.8"/>')},
   couloir:{label:'Couloir', min:1, ic: sv('<path d="M2 4.5v15" stroke-width="2.4"/><rect x="5" y="8" width="8" height="8" rx="1.8"/><rect x="14.5" y="8" width="8" height="8" rx="1.8" fill="currentColor"/>')},
 };
-// Rame TGV à deux niveaux vue de profil (nez aérodynamique à droite) ; niveau rempli = salle choisie
+// Rame TGV à deux niveaux vue de profil, sans roues (nez aérodynamique à droite) ; niveau rempli = salle choisie
 const SALLE = {
-  basse:{label:'Salle basse', short:'Basse', ic: sv('<path d="M1.5 10.85H20.13C21.375 12.245 22.05 13.85 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5Z" fill="currentColor"/><path d="M3 5H12C17 5 21 10 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5V6.5A1.5 1.5 0 0 1 3 5Z"/><path d="M1.5 10.85H20.13"/><circle cx="6" cy="20.2" r="1.4"/><circle cx="15" cy="20.2" r="1.4"/>')},
-  haute:{label:'Salle haute', short:'Haute', ic: sv('<path d="M1.5 10.85V6.5A1.5 1.5 0 0 1 3 5H12C15.5 5 17.53 7.45 20.13 10.85Z" fill="currentColor"/><path d="M3 5H12C17 5 21 10 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5V6.5A1.5 1.5 0 0 1 3 5Z"/><path d="M1.5 10.85H20.13"/><circle cx="6" cy="20.2" r="1.4"/><circle cx="15" cy="20.2" r="1.4"/>')},
+  basse:{label:'Salle basse', short:'Basse', ic: sv('<g transform="translate(0 1)"><path d="M1.5 10.85H20.13C21.375 12.245 22.05 13.85 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5Z" fill="currentColor"/><path d="M3 5H12C17 5 21 10 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5V6.5A1.5 1.5 0 0 1 3 5Z"/><path d="M1.5 10.85H20.13"/></g>')},
+  haute:{label:'Salle haute', short:'Haute', ic: sv('<g transform="translate(0 1)"><path d="M1.5 10.85V6.5A1.5 1.5 0 0 1 3 5H12C15.5 5 17.53 7.45 20.13 10.85Z" fill="currentColor"/><path d="M3 5H12C17 5 21 10 22.5 15.5Q22.8 17 21.3 17H3A1.5 1.5 0 0 1 1.5 15.5V6.5A1.5 1.5 0 0 1 3 5Z"/><path d="M1.5 10.85H20.13"/></g>')},
 };
 const isSeated = p => p.type !== 'bebe' && p.type !== 'animal';
 const PROMOS = { BIENVENUE:{label:'Bienvenue · −10 %', pct:10}, NOEL26:{label:'Noël 2026 · −15 €', fix:15} };
