@@ -573,11 +573,9 @@ function gauges(){
   return `<div class="fid">
       <div class="fid-c"><span>Points Prime</span><b>${fmt(PTS.prime)}</b></div>
       <div class="fid-c"><span>Points Statut</span><b>${fmt(PTS.statut)}</b>
-        <div class="fid-g">
-          <small class="f1" style="left:${pc(PTS.gv)}">Grand Voyageur</small>
-          <small class="f2" style="left:${pc(PTS.club)}">Le Club</small>
-          <div class="fid-bar"><i style="width:${pc(PTS.statut)}"></i><em class="f1" style="left:${pc(PTS.gv)}"></em><em class="f2" style="left:${pc(PTS.club)}"></em></div>
-        </div></div>
+        <div class="fid-bar"><i style="width:${pc(PTS.statut)}"></i><em style="left:${pc(PTS.gv)}"></em><em style="left:${pc(PTS.club)}"></em></div>
+        <div class="fid-lg"><small class="l" style="left:${pc(PTS.gv)}">${fmt(PTS.gv)}</small><small style="left:${pc(PTS.club)}">${fmt(PTS.club)}</small></div>
+      </div>
     </div>`;
 }
 
