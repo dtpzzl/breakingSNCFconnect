@@ -8,7 +8,16 @@ Prototype cliquable d'une application SNCF Connect plus simple : moins de scroll
 
 ## Lancer
 
-Un seul fichier, sans dépendance ni build : ouvrir `index.html` dans un navigateur. Sur ordinateur, l'app s'affiche dans un cadre de téléphone avec un guide de test ; sur mobile, en plein écran.
+Sans dépendance ni build : ouvrir `index.html` dans un navigateur (fonctionne aussi en `file://`). Sur ordinateur, l'app s'affiche dans un cadre de téléphone avec un guide de test ; sur mobile, en plein écran.
+
+```
+index.html       structure de la page (cadre, guide, conteneurs)
+css/style.css    styles — blocs dans l'ordre de la cascade, media query mobile en dernier
+js/app.js        données, rendu des écrans, feuilles, billet, actions
+docs/            captures d'écran
+```
+
+Pour publier dans un sous-dossier (ex. `/newappSNCF/`), copier ces trois éléments tels quels : les chemins sont relatifs.
 
 ## Parcours fonctionnels
 
