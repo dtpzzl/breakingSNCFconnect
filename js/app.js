@@ -550,8 +550,8 @@ function vAccount(){
   const me = S.travelers.find(t => t.id === 't1') || S.travelers[0];
   return `<div class="topbar"><div class="row"><div><h1 style="font-size:19px;font-style:italic">Mon compte</h1></div></div></div>
   <div class="scroll" id="sc">
-    ${me ? `<div class="prof"><span class="av">${I.user}</span><div style="flex:1"><h2>${esc(me.name)}</h2>${me.status ? `<span class="pl ${STATUS_GV[me.status].cls}">${I.star}${STATUS_GV[me.status].label}</span>` : ''}
-      <div class="pts">1 240 Points Prime (simulé)<div class="bar"><i></i></div></div></div></div>` : ''}
+    ${me ? `<div class="prof"><span class="av">${I.user}</span><div style="flex:1"><div class="prof-h"><h2>${esc(me.name)}</h2>${me.status ? `<span class="pl ${STATUS_GV[me.status].cls}">${I.star}${STATUS_GV[me.status].label}</span>` : ''}</div>
+      ${gauges()}</div></div>` : ''}
     <div class="box"><h3>Mes voyageurs</h3>${S.travelers.map(t => `<button class="li" data-a="editTrav" data-id="${t.id}">${I.user}<div><b>${esc(t.name)}</b><small>${TYPES[t.type].label}${CARDS[t.card] ? ' · ' + CARDS[t.card].label : ''}${t.status ? ' · ' + STATUS_GV[t.status].label : ''}${t.velo ? ' · Vélo' : ''}</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>`).join('')}
       <button class="li" data-a="addTrav">${I.plusc}<div><b>Ajouter un voyageur</b><small>Adulte, enfant, bébé, animal…</small></div></button></div>
     <div class="box"><h3>Paiement & préférences</h3>
@@ -560,7 +560,24 @@ function vAccount(){
       <button class="li" data-a="toast" data-msg="Notifications activées : voie, retard, suppression">${I.bell}<div><b>Notifications</b><small>Voie affichée, retard, suppression</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>
     </div>
     <div class="box"><button class="li" data-a="reset">${I.reset}<div><b>Réinitialiser la démo</b><small>Voyageurs et voyages d'origine</small></div></button></div>
+    <p class="credit-m">design by Louis BRILLOT - <a href="mailto:louis.brillot@datapuzzle.fr">louis.brillot@datapuzzle.fr</a></p>
   </div>`;
+}
+
+/* Jauges fidélité. Seuils statut publiés par SNCF : Grand Voyageur 1 500, Le Club 2 200 points Statut.
+   Le palier Prime (15 000) est simulé : le coût d'une récompense varie selon le trajet. */
+const fmt = n => Number(n).toLocaleString('fr-FR');
+const PTS = { prime: 11240, primeGoal: 15000, statut: 5240, statutMax: 6000, club: 2200 };
+function gauges(){
+  const pc = (v, m) => Math.min(100, v / m * 100).toFixed(1) + '%';
+  return `<div class="ptsg">
+      <div class="pts"><span>Points Prime</span><b>${fmt(PTS.prime)}</b>
+        <div class="bar"><i style="width:${pc(PTS.prime, PTS.primeGoal)}"></i></div>
+        <small>Objectif ${fmt(PTS.primeGoal)} (simulé)</small></div>
+      <div class="pts st"><span>Points Statut</span><b>${fmt(PTS.statut)}</b>
+        <div class="bar"><i style="width:${pc(PTS.statut, PTS.statutMax)}"></i><em style="left:${pc(PTS.club, PTS.statutMax)}"></em></div>
+        <small class="pt-mk">Le Club dès ${fmt(PTS.club)}</small></div>
+    </div>`;
 }
 
 const VIEWS = {home:vHome, results:vResults, recap:vRecap, trips:vTrips, trip:vTrip, traffic:vTraffic, account:vAccount};
