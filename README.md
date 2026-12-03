@@ -13,7 +13,7 @@ Un seul fichier, sans dépendance ni build : ouvrir `index.html` dans un navigat
 ## Parcours fonctionnels
 
 - **Billet en 1 clic** : le bouton central ouvre le prochain billet (train, voie, voiture, places, QR par voyageur). La couleur suit le statut : prévu, à l'heure, en retard, supprimé (sélecteur « Démo » en bas du billet).
-- **Réservation** : départ, arrivée, dates, voyageurs cochés → aller → retour → récapitulatif et paiement.
+- **Réservation** : départ, arrivée, dates, voyageurs cochés → aller → retour → récapitulatif et paiement. Après le choix de la classe : placement (duo, carré, fenêtre, couloir) et salle (basse, haute). Code promo au paiement (codes de démo : `BIENVENUE`, `NOEL26`).
 - **Mes voyages** : à venir / passés, détail d'un trajet, échange et annulation.
 - **Voyageurs** : ajout et modification (profil, carte, statut Grand Voyageur, vélo, fauteuil roulant).
 

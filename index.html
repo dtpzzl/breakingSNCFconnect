@@ -163,7 +163,7 @@ input{font:inherit}
 
 /* Tabbar */
 .tabbar{position:absolute;left:0;right:0;bottom:0;height:86px;background:var(--black);display:grid;grid-template-columns:1fr 1fr 94px 1fr 1fr;align-items:start;padding:12px 4px 0;z-index:20;transition:transform .3s}
-.tabbar.hide{transform:translateY(110%)}
+.tabbar.hide{transform:translateY(170%)}
 .tab{color:#A9B1BE;font-size:11px;white-space:nowrap;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .tab .ic{width:26px;height:26px;stroke-width:1.6}
 .tab.on{color:#fff}
@@ -655,6 +655,31 @@ input{font:inherit}
 .cal button.rs{border-radius:9px 0 0 9px}
 .cal button.re{border-radius:0 9px 9px 0}
 .tk-route .mid em{font-style:normal;font-weight:700;font-size:11px;margin-top:3px;padding:1px 7px;border-radius:5px;background:rgba(255,255,255,.2)}
+/* V4 — placement à bord, code promo */
+.cls{text-align:left}
+.cls.on{background:var(--night);color:#fff;border-color:var(--night)}
+.cls.on small,.cls.on span{color:#B8C2D1}
+.plc{padding:0 10px 10px}
+.plc-g{display:grid;grid-template-columns:repeat(4,1fr) 6px repeat(2,1fr);gap:3px 4px;align-items:stretch}
+.plc-t{font-size:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;padding:0 2px}
+.plc-sep{display:block}
+.pi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border:1.3px solid var(--line);border-radius:10px;font-size:10.5px;font-weight:600;background:#fff;color:var(--ink)}
+.pi .ic{width:22px;height:22px;stroke-width:1.6}
+.pi.on{background:var(--night);color:#fff;border-color:var(--night)}
+.pi[disabled]{opacity:.35;pointer-events:none}
+.plc .cta{width:100%;margin:8px 0 0;height:42px;font-size:14px}
+.lplc{grid-column:1/4;display:flex;gap:6px;margin-top:3px}
+.lplc span{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border-radius:6px;padding:2px 7px 2px 5px;font-size:11px;font-weight:600;color:var(--ink)}
+.lplc .ic{width:15px;height:15px;stroke-width:1.7}
+.promo-f{display:flex;gap:6px}
+.promo-f input{flex:1;min-width:0;height:38px;border-radius:10px;border:1.3px solid var(--line);padding:0 11px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;outline:none;color:var(--ink)}
+.promo-f input:focus{border-color:var(--blue)}
+.promo-f .opt{border-radius:10px}
+.promo .err{font-size:11.5px;color:var(--cancel);margin:6px 0 0}
+.promo .hint{margin:6px 0 0}
+.okv{color:var(--ok)}
+.promo .pax .link{margin-left:10px}
+.paybar .tot s.was{font-size:13px;color:var(--ink3);font-weight:500;margin-right:8px}
 @media (max-width:760px){.hdr{padding-top:calc(14px + env(safe-area-inset-top))}.topbar{padding-top:calc(12px + env(safe-area-inset-top))}}
 </style>
 </head>
@@ -768,6 +793,24 @@ const I = {
   gear: sv('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
   sun: sv('<path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><circle cx="12" cy="12" r="4"/>'),
 };
+
+/* Placement à bord (TGV INOUI Duplex) */
+const PLC = {
+  duo:    {label:'Duo',     min:2, ic: sv('<path d="M4 7h7M13 7h7"/><rect x="4" y="9.5" width="7" height="9" rx="2"/><rect x="13" y="9.5" width="7" height="9" rx="2"/>')},
+  carre:  {label:'Carré',   min:2, ic: sv('<rect x="4.5" y="2.5" width="6" height="5" rx="1.5"/><rect x="13.5" y="2.5" width="6" height="5" rx="1.5"/><rect x="4.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="13.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="3.5" y="10" width="17" height="4" rx="1"/>')},
+  fenetre:{label:'Fenêtre', min:1, ic: sv('<rect x="3" y="4" width="5" height="16" rx="1.5"/><path d="M3 12h5M12 7h7"/><rect x="12" y="9.5" width="7" height="9" rx="2"/>')},
+  couloir:{label:'Couloir', min:1, ic: sv('<path d="M5 7h7"/><rect x="5" y="9.5" width="7" height="9" rx="2"/><path d="M17.5 4.5v16" stroke-dasharray="1.6 2.8"/><path d="M15.3 6.3 17.5 3.8l2.2 2.5"/>')},
+};
+const SALLE = {
+  basse:{label:'Salle basse', short:'Basse', ic: sv('<path d="M4.5 12.5h15v4a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor" stroke="none" opacity=".4"/><rect x="2.5" y="4" width="19" height="15.5" rx="3"/><path d="M2.5 11.5h19"/><path d="M7 22h.01M17 22h.01" stroke-width="2.6"/>')},
+  haute:{label:'Salle haute', short:'Haute', ic: sv('<path d="M6 5.5h12a1.5 1.5 0 0 1 1.5 1.5v3.5h-15V7A1.5 1.5 0 0 1 6 5.5z" fill="currentColor" stroke="none" opacity=".4"/><rect x="2.5" y="4" width="19" height="15.5" rx="3"/><path d="M2.5 11.5h19"/><path d="M7 22h.01M17 22h.01" stroke-width="2.6"/>')},
+};
+const isSeated = p => p.type !== 'bebe' && p.type !== 'animal';
+const PROMOS = { BIENVENUE:{label:'Bienvenue · −10 %', pct:10}, NOEL26:{label:'Noël 2026 · −15 €', fix:15} };
+const promoDisc = sub => { const P = S.promo && PROMOS[S.promo]; if (!P) return 0; return Math.min(sub, P.pct ? Math.round(sub*P.pct)/100 : P.fix); };
+function plcChips(l){
+  return `<span class="lplc">${l.plc ? `<span>${PLC[l.plc].ic}${PLC[l.plc].label}</span>` : ''}${l.salle ? `<span>${SALLE[l.salle].ic}${SALLE[l.salle].label}</span>` : ''}</span>`;
+}
 
 /* =========================================================
    Référentiel : gares, trains, cartes
@@ -928,7 +971,7 @@ const S = {
 };
 const persist = () => store.set({travelers:S.travelers, selected:[...S.selected], bought:S.bought, removed:S.removed});
 
-function makeLeg(id, from, to, date, t, cls, pax, pref){
+function makeLeg(id, from, to, date, t, cls, pax, pref, opt={}){
   const h = hash(id + t.num + date);
   const voiture = cls === 1 ? 1 + (h % 3) : 4 + (h % 5);
   let place = voiture*100 + 11 + (h % 52); let k = 0;   // numérotation TGV INOUI : 1er chiffre = voiture
@@ -936,7 +979,7 @@ function makeLeg(id, from, to, date, t, cls, pax, pref){
     if (p.type === 'bebe' || p.type === 'animal') return {tid:p.id, name:p.name, type:p.type, place:null, voiture};
     const s = {tid:p.id, name:p.name, type:p.type, voiture, place: place + (pref === 'side' ? k : k*3)}; k++; return s;
   });
-  return {id, from, to, date, dep:t.dep, arr:t.arr, num:t.num, type:'TGV INOUI', cls, seats, voie:voieFor(from, h), src:!!t.src};
+  return {id, from, to, date, dep:t.dep, arr:t.arr, num:t.num, type:'TGV INOUI', cls, seats, voie:voieFor(from, h), src:!!t.src, plc:opt.plc || null, salle:opt.salle || null};
 }
 function voieFor(st, h){
   if (st === 'Paris Gare de Lyon' || st === 'Lyon Part-Dieu') return 'ABCDEFGHIJKLMN'[h % 12];
@@ -953,18 +996,18 @@ function baseTrips(){
   const LM = [tv('t1'), tv('t2')], ALL = [tv('t1'), tv('t2'), tv('t3')];
   return [
     {id:'b1', ref:'QXK7PL', total:158, pax:LM, legs:[
-      makeLeg('b1a','Paris Montparnasse','Bordeaux Saint-Jean', d1, findT(PMB,'8549'), 2, LM, 'side'),
-      makeLeg('b1r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(d1,3), findT(BPM,'8534'), 2, LM, 'side')]},
+      makeLeg('b1a','Paris Montparnasse','Bordeaux Saint-Jean', d1, findT(PMB,'8549'), 2, LM, 'side', {plc:'duo', salle:'haute'}),
+      makeLeg('b1r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(d1,3), findT(BPM,'8534'), 2, LM, 'side', {plc:'duo', salle:'haute'})]},
     {id:'b2', ref:'LMY2RA', total:0, pax:[tv('t3')], legs:[
       makeLeg('b2a','Paris Gare de Lyon','Lyon Part-Dieu', addDays(TODAY,11), findT(PLY,'6603'), 2, [tv('t3')])]},
     {id:'b3', ref:'NOE24B', total:214, pax:ALL, legs:[
-      makeLeg('b3a','Paris Montparnasse','Bordeaux Saint-Jean', addDays(TODAY,25), findT(PMB,'8537'), 2, ALL, 'side'),
-      makeLeg('b3r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(TODAY,32), findT(BPM,'8534'), 2, ALL, 'side')]},
+      makeLeg('b3a','Paris Montparnasse','Bordeaux Saint-Jean', addDays(TODAY,25), findT(PMB,'8537'), 2, ALL, 'side', {plc:'carre', salle:'basse'}),
+      makeLeg('b3r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(TODAY,32), findT(BPM,'8534'), 2, ALL, 'side', {plc:'carre', salle:'basse'})]},
     {id:'p1', ref:'KTR9WD', total:46, pax:[tv('t1')], legs:[
       makeLeg('p1a','Paris Gare de Lyon','Lyon Part-Dieu', addDays(TODAY,-19), findT(PLY,'6611'), 1, [tv('t1')])]},
     {id:'p2', ref:'HBX3QA', total:172, pax:LM, legs:[
-      makeLeg('p2a','Paris Montparnasse','Bordeaux Saint-Jean', addDays(TODAY,-47), findT(PMB,'8531'), 2, LM, 'side'),
-      makeLeg('p2r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(TODAY,-44), findT(BPM,'8534'), 2, LM, 'side')]},
+      makeLeg('p2a','Paris Montparnasse','Bordeaux Saint-Jean', addDays(TODAY,-47), findT(PMB,'8531'), 2, LM, 'side', {plc:'duo', salle:'haute'}),
+      makeLeg('p2r','Bordeaux Saint-Jean','Paris Montparnasse', addDays(TODAY,-44), findT(BPM,'8534'), 2, LM, 'side', {plc:'duo', salle:'haute'})]},
   ];
 }
 const BASE = baseTrips();
@@ -1123,6 +1166,7 @@ function vResults(){
       const p2 = groupPrice(tvs, t, L.date, 2), p1 = groupPrice(tvs, t, L.date, 1);
       const anyMax = tvs.some(tv => CARDS[tv.card]?.max);
       const open = f.open === t.num;
+      const seatedN = tvs.filter(isSeated).length;
       return `<div class="tr ${open ? 'open' : ''}">
         <button class="tr-h" data-a="openTrain" data-num="${t.num}">
           <div class="tr-times"><b>${hm(t.dep)}</b><span class="tr-line">${dur(t.durMin)}<i></i>Direct</span><b>${hm(t.arr)}</b></div>
@@ -1130,9 +1174,15 @@ function vResults(){
           <div class="tr-meta"><span class="chip inoui">TGV INOUI ${t.num}</span>${anyMax && t.maxOk ? `<span class="chip maxok">Places MAX</span>` : ''}${t.src ? '' : `<span class="chip sim">simulé</span>`}</div>
         </button>
         <div class="tr-x">
-          <button class="cls best" data-a="pickTrain" data-num="${t.num}" data-cls="2"><small>2de classe</small><b>${eur(p2)}</b><span>Choisir →</span></button>
-          <button class="cls" data-a="pickTrain" data-num="${t.num}" data-cls="1"><small>1re classe</small><b>${eur(p1)}</b><span>+${eur(p1-p2)} · Choisir →</span></button>
-        </div></div>`;
+          <button class="cls ${open && f.cls === 2 ? 'on' : ''}" data-a="pickCls" data-num="${t.num}" data-cls="2"><small>2de classe</small><b>${eur(p2)}</b><span>${open && f.cls === 2 ? '✓ Sélectionnée' : 'Sélectionner'}</span></button>
+          <button class="cls ${open && f.cls === 1 ? 'on' : ''}" data-a="pickCls" data-num="${t.num}" data-cls="1"><small>1re classe</small><b>${eur(p1)}</b><span>${open && f.cls === 1 ? '✓ Sélectionnée' : `+${eur(p1-p2)}`}</span></button>
+        </div>
+        ${open && f.cls ? `<div class="plc"><div class="plc-g">
+            <small class="plc-t" style="grid-column:1/5">Placement</small><small class="plc-t" style="grid-column:6/8">Salle</small>
+            ${Object.entries(PLC).map(([k,v]) => `<button class="pi ${f.plc === k ? 'on' : ''}" data-a="setPlc" data-v="${k}" ${seatedN < v.min ? 'disabled' : ''}>${v.ic}<span>${v.label}</span></button>`).join('')}<i class="plc-sep"></i>
+            ${Object.entries(SALLE).map(([k,v]) => `<button class="pi ${f.salle === k ? 'on' : ''}" data-a="setSalle" data-v="${k}">${v.ic}<span>${v.short}</span></button>`).join('')}
+          </div><button class="cta" data-a="confirmTrain" data-num="${t.num}">Continuer · ${eur(f.cls === 1 ? p1 : p2)}</button></div>` : ''}
+        </div>`;
     }).join('') : `<p class="empty-st">Plus aucun train ce jour-là. Essayez le lendemain.</p>`}</div>
     <p class="foot">Tarifs simulés, réductions appliquées automatiquement selon les cartes de chaque voyageur.</p>
   </div>`;
@@ -1143,27 +1193,25 @@ function vRecap(){
   const legs = [f.out, f.retSel].filter(Boolean);
   const fares = legs.map(l => tvs.map(tv => fareFor(tv, l.t, l.date, l.cls)));
   const total = fares.flat().reduce((s,x) => s + x.price, 0);
-  const seated = tvs.filter(t => t.type !== 'bebe' && t.type !== 'animal').length;
+  const disc = promoDisc(total);
   return `<div class="topbar"><div class="row"><button class="back" data-a="back" aria-label="Retour">${I.back}</button>
       <div><h1>Récapitulatif</h1><div class="sub">Vérifiez et payez — c'est la dernière étape</div></div></div>${stepsBar('pay')}</div>
   <div class="scroll" id="sc">
     <div class="box"><h3>Trajet${legs.length>1?'s':''}</h3>${legs.map((l,i) => `<div class="leg">
       <span class="lbl">${i ? 'Retour' : 'Aller'} · ${dayLabel(l.date)} · TGV INOUI ${l.t.num} · ${l.cls === 1 ? '1re' : '2de'} classe</span>
       <span class="t">${hm(l.t.dep)}</span><span class="s">${l.from}</span><span class="c">${dur(l.t.durMin)}</span>
-      <span class="t">${hm(l.t.arr)}</span><span class="s">${l.to}</span><span class="c">Direct</span></div>`).join('')}</div>
+      <span class="t">${hm(l.t.arr)}</span><span class="s">${l.to}</span><span class="c">Direct</span>${plcChips(l)}</div>`).join('')}</div>
     <div class="box"><h3>Voyageurs</h3>${tvs.map((tv, j) => {
       const tot = fares.reduce((s, fl) => s + fl[j].price, 0), base = fares.reduce((s, fl) => s + fl[j].base, 0);
       return `<div class="pax"><div><b>${esc(tv.name)}</b><small>${fares[0][j].label}</small></div><b>${base > tot ? `<s>${eur(base)}</s>` : ''}${eur(tot)}</b></div>`;
     }).join('')}</div>
-    ${seated ? `<div class="box"><h3>Placement</h3><div class="chips">
-      <button class="opt ${S.pref==='window'?'on':''}" data-a="pref" data-v="window">Fenêtre</button>
-      <button class="opt ${S.pref==='aisle'?'on':''}" data-a="pref" data-v="aisle">Couloir</button>
-      ${seated > 1 ? `<button class="opt ${S.pref==='side'?'on':''}" data-a="pref" data-v="side">Côte à côte</button>` : ''}
-    </div></div>` : ''}
-    <div class="box"><h3>Conditions</h3><div class="pax" style="padding:0"><div><small style="font-size:13.5px;color:var(--ink)">Échangeable et remboursable sans frais jusqu'à 3 jours avant le départ <span style="color:var(--ink3)">(conditions simulées)</span>.</small></div></div></div>
+    <div class="box promo">${S.promo ? `<div class="pax" style="padding:0"><div><b>Code ${S.promo}</b><small>${PROMOS[S.promo].label}</small></div><b class="okv">−${eur(disc)}</b><button class="link" data-a="promoDel">Retirer</button></div>`
+      : S.promoOpen ? `<h3>Code promo</h3><div class="promo-f"><input id="promo" placeholder="Saisissez votre code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.promoTry || '')}"><button class="opt on" data-a="promoApply">Appliquer</button></div>${S.promoErr ? `<p class="err">${S.promoErr}</p>` : `<p class="hint">Codes de démo : BIENVENUE (−10 %) · NOEL26 (−15 €)</p>`}`
+      : `<button class="li" data-a="promoOpen" style="padding:0">${I.pct}<div><b>Ajouter un code promo</b><small>Réduction, bon d'achat…</small></div>${I.chev.replace('class="ic"','class="ic chv"')}</button>`}</div>
+    <p class="foot" style="padding-top:8px">Échangeable et remboursable sans frais jusqu'à 3 jours avant le départ (conditions simulées).</p>
   </div>
-  <div class="paybar"><div class="tot"><span>Total · ${tvs.length} voyageur${tvs.length>1?'s':''}</span><b>${eur(total)}</b></div>
-    <button class="cta" data-a="pay" id="payBtn">${S.paying ? '<span class="spin"></span>' : `Payer ${eur(total)}`}</button>
+  <div class="paybar"><div class="tot"><span>Total · ${tvs.length} voyageur${tvs.length>1?'s':''}</span><b>${disc ? `<s class="was">${eur(total)}</s>` : ''}${eur(total - disc)}</b></div>
+    <button class="cta" data-a="pay" id="payBtn">${S.paying ? '<span class="spin"></span>' : `Payer ${eur(total - disc)}`}</button>
     <div class="pm">${I.wallet}Visa •••• 4242 · <button class="link" style="font-size:12.5px" data-a="toast" data-msg="Moyen de paiement (simulé)">changer</button></div></div>`;
 }
 
@@ -1189,7 +1237,7 @@ function vTrip(){
       return `<div class="lg"><div class="lg-h"><b>${tr.legs.length>1 ? (i ? 'Retour' : 'Aller') : 'Trajet'} · ${dayLong(l.date)}</b>${legPast ? '<span class="chip sim">Effectué</span>' : `<span class="tc-st" style="background:${STATUS[k].c}">${STATUS[k].label}${k==='retard'?` +${DELAY} min`:''}</span>`}</div>
       <div class="lg-b"><div class="tl">
         <span class="tm">${hm(l.dep)}</span><span class="dot"></span><span class="st">${l.from}</span>
-        <span></span><span class="bar"></span><span class="mid">TGV INOUI ${l.num} · ${dur(toMin(l.arr)-toMin(l.dep))} · ${l.cls===1?'1re':'2de'} classe</span>
+        <span></span><span class="bar"></span><span class="mid">TGV INOUI ${l.num} · ${dur(toMin(l.arr)-toMin(l.dep))} · ${l.cls===1?'1re':'2de'} classe${l.plc ? ' · ' + PLC[l.plc].label : ''}${l.salle ? ' · ' + SALLE[l.salle].label.toLowerCase() : ''}</span>
         <span class="tm">${hm(l.arr)}</span><span class="dot"></span><span class="st">${l.to}</span>
       </div></div>
       <div class="seats">${l.seats.map(s => `<div class="seat"><b>${esc(s.name)}</b>${s.place ? `Voit. ${s.voiture} · Pl. ${s.place}` : (s.type==='animal' ? 'Avec vous' : 'Sur les genoux')}</div>`).join('')}</div>
@@ -1235,7 +1283,7 @@ function vAccount(){
 
 const VIEWS = {home:vHome, results:vResults, recap:vRecap, trips:vTrips, trip:vTrip, traffic:vTraffic, account:vAccount};
 const TAB_OF = {home:'home', results:'home', recap:'home', trips:'trips', trip:'trips', traffic:'traffic', account:'account'};
-const NO_TAB = ['results','recap'];
+const NO_TAB = ['recap'];
 
 function render(anim){
   const v = $('#view');
@@ -1249,6 +1297,12 @@ function render(anim){
   const tv = $('#travs'); if (tv) tv.scrollLeft = keepX;
   $('#tabbar').classList.toggle('hide', NO_TAB.includes(S.view));
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === TAB_OF[S.view]));
+}
+function revealIn(el){
+  const sc = $('#sc'); if (!el || !sc) return;
+  const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect();
+  const over = r.bottom - (b.bottom - 92);
+  if (over > 0) sc.scrollBy({top: over, behavior:'smooth'});
 }
 function go(view, opts={}){
   if (view === S.view && !opts.force) { const sc = $('#sc'); if (sc) sc.scrollTo({top:0, behavior:'smooth'}); return; }
@@ -1419,6 +1473,7 @@ function startSearch(){
   if (!pax.length){ toast('Sélectionnez au moins un voyageur'); return; }
   if (!pax.some(t => t.type !== 'animal' && t.type !== 'bebe')){ toast('Un bébé ou un animal voyage avec un adulte'); return; }
   const r = resolveRoute(s.from, s.to);
+  S.promo = null; S.promoOpen = false; S.promoErr = null; S.promoTry = '';
   S.flow = {step:'out', from:r.from, to:r.to, note:r.note, date:s.date, time:s.time, ret:s.ret, retTime:s.retTime, pax, open:null, showEarly:false, out:null, retSel:null};
   go('results');
 }
@@ -1470,24 +1525,41 @@ const A = {
   search: () => startSearch(),
   setDay: d => { const f = S.flow; if (f.step === 'out'){ f.date = d.d; if (f.ret && f.ret < d.d) f.ret = d.d; } else f.ret = d.d; f.open = null; f.showEarly = false; render(); $('#sc').scrollTop = 0; },
   showEarly: () => { S.flow.showEarly = true; render(); },
-  openTrain: d => { S.flow.open = S.flow.open === d.num ? null : d.num; render(); },
-  pickTrain: d => {
+  openTrain: d => { const f = S.flow; f.open = f.open === d.num ? null : d.num; f.cls = null; render(); },
+  pickCls: d => {
+    const f = S.flow; const n = f.pax.filter(isSeated).length;
+    f.open = d.num; f.cls = +d.cls;
+    if (!f.plc || PLC[f.plc].min > n) f.plc = n >= 2 ? 'duo' : 'fenetre';
+    if (!f.salle) f.salle = 'haute';
+    render(); revealIn($('.plc'));
+  },
+  setPlc: d => { S.flow.plc = d.v; render(); },
+  setSalle: d => { S.flow.salle = d.v; render(); },
+  confirmTrain: d => {
     const f = S.flow; const L = flowLeg();
     const t = getTrains(L.from, L.to, L.date).find(x => x.num === d.num);
-    const sel = {t, cls:+d.cls, date:L.date, from:L.from, to:L.to};
-    if (f.step === 'out'){ f.out = sel; if (f.ret){ f.step = 'ret'; f.open = null; f.showEarly = false; S.stack.push('results'); render('fwd'); return; } }
+    const sel = {t, cls:f.cls, date:L.date, from:L.from, to:L.to, plc:f.plc, salle:f.salle};
+    if (f.step === 'out'){ f.out = sel; if (f.ret){ f.step = 'ret'; f.open = null; f.cls = null; f.showEarly = false; S.stack.push('results'); render('fwd'); return; } }
     else f.retSel = sel;
-    S.pref = f.pax.filter(p => p.type !== 'bebe' && p.type !== 'animal').length > 1 ? 'side' : 'window';
     go('recap');
   },
-  pref: d => { S.pref = d.v; render(); },
+  promoOpen: () => { S.promoOpen = true; S.promoErr = null; render(); setTimeout(() => $('#promo')?.focus(), 50); },
+  promoApply: () => {
+    const v = ($('#promo')?.value || '').trim().toUpperCase().replace(/\s+/g, '');
+    S.promoTry = v;
+    if (!v){ S.promoErr = 'Saisissez un code.'; render(); return; }
+    if (!PROMOS[v]){ S.promoErr = `Le code « ${v} » n'est pas valide.`; render(); setTimeout(() => $('#promo')?.focus(), 50); return; }
+    S.promo = v; S.promoErr = null; S.promoOpen = false; render(); toast(`Code ${v} appliqué`);
+  },
+  promoDel: () => { S.promo = null; S.promoTry = ''; render(); },
   pay: () => {
     if (S.paying) return; S.paying = true; render();
     setTimeout(() => {
       const f = S.flow; const id = 'u' + Date.now().toString(36);
       const pax = f.pax.map(p => ({id:p.id, name:p.name, type:p.type}));
-      const legs = [f.out, f.retSel].filter(Boolean).map((l,i) => makeLeg(id + (i ? 'r' : 'a'), l.from, l.to, l.date, l.t, l.cls, pax, S.pref));
-      const total = [f.out, f.retSel].filter(Boolean).reduce((s,l) => s + groupPrice(f.pax, l.t, l.date, l.cls), 0);
+      const legs = [f.out, f.retSel].filter(Boolean).map((l,i) => makeLeg(id + (i ? 'r' : 'a'), l.from, l.to, l.date, l.t, l.cls, pax, (l.plc === 'duo' || l.plc === 'carre') ? 'side' : 'window', l));
+      const sub = [f.out, f.retSel].filter(Boolean).reduce((s,l) => s + groupPrice(f.pax, l.t, l.date, l.cls), 0);
+      const total = sub - promoDisc(sub); S.promo = null; S.promoOpen = false; S.promoTry = '';
       const ref = Array.from({length:6}, (_,i) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[hash(id+i) % 32]).join('');
       S.bought.push({id, ref, total, pax, legs}); persist();
       S.paying = false; S.lastTrip = id;
@@ -1530,6 +1602,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ if ($('#tkw').classList.contains('on')) closeTicket(); else if ($('#sheet').classList.contains('on')) closeSheet(); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.tv[data-a]')){ e.preventDefault(); e.target.click(); }
+  if (e.key === 'Enter' && e.target.id === 'promo'){ e.preventDefault(); A.promoApply(); }
 });
 $('#tkw').addEventListener('click', e => { if (e.target.id === 'tkw') closeTicket(); });
 
