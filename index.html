@@ -645,7 +645,7 @@ input{font:inherit}
 .trow.on .chk .ic{opacity:1}
 .trow-e{width:32px;height:32px;display:grid;place-items:center;color:var(--ink3)}
 .trow-e .ic{width:18px;height:18px}
-.hrs{display:grid;grid-template-columns:62px repeat(5,1fr);gap:6px 5px;align-items:center}
+.hrs{display:grid;grid-template-columns:62px repeat(4,1fr);gap:6px 6px;align-items:center}
 .hrs .hl{font-size:11.5px;font-weight:600;color:var(--ink2)}
 .hrs .opt{justify-content:center;padding:5px 0}
 .chips.g3{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -680,6 +680,26 @@ input{font:inherit}
 .okv{color:var(--ok)}
 .promo .pax .link{margin-left:10px}
 .paybar .tot s.was{font-size:13px;color:var(--ink3);font-weight:500;margin-right:8px}
+/* V5 — salle en sarcelle, jusqu'à 4 tuiles voyageurs */
+:root{--salle:#0E8A8A;--salle-bg:#E3F4F3;--salle-bd:#A9DCD9}
+.pi.sl{background:var(--salle-bg);border-color:var(--salle-bd);color:#0B5F5F}
+.pi.sl.on{background:var(--salle);border-color:var(--salle);color:#fff}
+.plc-t.sl{color:var(--salle)}
+.lplc span.sl{background:var(--salle-bg);color:#0B5F5F}
+.travs{gap:6px}
+.travs .tv{padding:9px 5px 8px}
+.travs .tv.add.cmp{flex:0 0 50px;gap:4px;font-size:10.5px;padding:8px 2px}
+.travs .tv.add.cmp .ic{width:26px;height:26px}
+.tv.add b{display:block;font-size:13px}
+.tv.add small{display:block}
+/* Tuile étroite (4 voyageurs, petit écran) : étiquettes sans pictogramme, centrées, pour ne rien tronquer */
+.travs .tv:not(.add){container-type:inline-size}
+@container (max-width:96px){
+  .pl{justify-content:center;padding:0 3px;font-size:10px;letter-spacing:-.1px}
+  .pl .ic{display:none}
+}
+@container (max-width:68px){ .pl{padding:0 2px;font-size:9.5px;letter-spacing:-.3px} }
+.travs .tv:not(.add){padding-left:max(3px,min(5px,1vw));padding-right:max(3px,min(5px,1vw))}
 @media (max-width:760px){.hdr{padding-top:calc(14px + env(safe-area-inset-top))}.topbar{padding-top:calc(12px + env(safe-area-inset-top))}}
 </style>
 </head>
@@ -809,7 +829,7 @@ const isSeated = p => p.type !== 'bebe' && p.type !== 'animal';
 const PROMOS = { BIENVENUE:{label:'Bienvenue · −10 %', pct:10}, NOEL26:{label:'Noël 2026 · −15 €', fix:15} };
 const promoDisc = sub => { const P = S.promo && PROMOS[S.promo]; if (!P) return 0; return Math.min(sub, P.pct ? Math.round(sub*P.pct)/100 : P.fix); };
 function plcChips(l){
-  return `<span class="lplc">${l.plc ? `<span>${PLC[l.plc].ic}${PLC[l.plc].label}</span>` : ''}${l.salle ? `<span>${SALLE[l.salle].ic}${SALLE[l.salle].label}</span>` : ''}</span>`;
+  return `<span class="lplc">${l.plc ? `<span>${PLC[l.plc].ic}${PLC[l.plc].label}</span>` : ''}${l.salle ? `<span class="sl">${SALLE[l.salle].ic}${SALLE[l.salle].label}</span>` : ''}</span>`;
 }
 
 /* =========================================================
@@ -1061,11 +1081,14 @@ function travCard(tv, opts={}){
 
 function homeTravs(){
   const sel = S.travelers.filter(t => S.selected.has(t.id)), rest = S.travelers.filter(t => !S.selected.has(t.id));
-  const shown = [...sel, ...rest].slice(0, 2);
+  const shown = [...sel, ...rest].slice(0, 4);           // 4 tuiles voyageurs au maximum
   const hidden = S.travelers.length - shown.length;
   const hiddenSel = sel.filter(t => !shown.includes(t)).length;
+  const compact = shown.length >= 3;                       // la tuile « + » se réduit pour laisser la place
+  const label = hidden ? `<b>+${hidden}</b>${hiddenSel ? `<small>${hiddenSel} coché${hiddenSel>1?'s':''}</small>` : ''}`
+              : compact ? 'Ajouter' : 'Voyageur,<br>Bébé,<br>Animal…';
   return shown.map(tv => travCard(tv)).join('') +
-    `<button class="tv add" data-a="${hidden ? 'travList' : 'addTrav'}">${I.plusc}<span>${hidden ? `<b>+${hidden} voyageur${hidden>1?'s':''}</b>${hiddenSel ? `<br><small>${hiddenSel} sélectionné${hiddenSel>1?'s':''}</small>` : ''}<br>Bébé, animal…` : 'Voyageur,<br>Bébé,<br>Animal…'}</span></button>`;
+    `<button class="tv add ${compact ? 'cmp' : ''}" data-a="${hidden ? 'travList' : 'addTrav'}" aria-label="${hidden ? 'Voir tous les voyageurs' : 'Ajouter un voyageur'}">${I.plusc}<span>${label}</span></button>`;
 }
 function travRow(t){
   const on = S.selected.has(t.id);
@@ -1178,9 +1201,9 @@ function vResults(){
           <button class="cls ${open && f.cls === 1 ? 'on' : ''}" data-a="pickCls" data-num="${t.num}" data-cls="1"><small>1re classe</small><b>${eur(p1)}</b><span>${open && f.cls === 1 ? '✓ Sélectionnée' : `+${eur(p1-p2)}`}</span></button>
         </div>
         ${open && f.cls ? `<div class="plc"><div class="plc-g">
-            <small class="plc-t" style="grid-column:1/5">Placement</small><small class="plc-t" style="grid-column:6/8">Salle</small>
+            <small class="plc-t" style="grid-column:1/5">Placement</small><small class="plc-t sl" style="grid-column:6/8">Salle</small>
             ${Object.entries(PLC).map(([k,v]) => `<button class="pi ${f.plc === k ? 'on' : ''}" data-a="setPlc" data-v="${k}" ${seatedN < v.min ? 'disabled' : ''}>${v.ic}<span>${v.label}</span></button>`).join('')}<i class="plc-sep"></i>
-            ${Object.entries(SALLE).map(([k,v]) => `<button class="pi ${f.salle === k ? 'on' : ''}" data-a="setSalle" data-v="${k}">${v.ic}<span>${v.short}</span></button>`).join('')}
+            ${Object.entries(SALLE).map(([k,v]) => `<button class="pi sl ${f.salle === k ? 'on' : ''}" data-a="setSalle" data-v="${k}">${v.ic}<span>${v.short}</span></button>`).join('')}
           </div><button class="cta" data-a="confirmTrain" data-num="${t.num}">Continuer · ${eur(f.cls === 1 ? p1 : p2)}</button></div>` : ''}
         </div>`;
     }).join('') : `<p class="empty-st">Plus aucun train ce jour-là. Essayez le lendemain.</p>`}</div>
@@ -1360,7 +1383,7 @@ function renderDateSheet(open){
     cells += `<button data-a="calDay" data-d="${id}" class="${cls}" ${id < min ? 'disabled' : ''}>${d.getDate()}</button>`;
   }
   const head = `<span class="m">${MONL[first.getMonth()]} ${first.getFullYear()}</span>`;
-  const rows = [['Matin', ['06:00','07:00','08:00','09:00','10:00']], ['Après-midi', ['12:00','14:00','16:00','18:00','20:00']]];
+  const rows = [['Matin', ['06:00','08:00','10:00','12:00']], ['Après-midi', ['14:00','16:00','18:00','20:00']]];
   const body = `<div class="cal">${head}${cells}</div>
     <div class="sec">À partir de</div><div class="hrs">${rows.map(([l, ts]) => `<span class="hl">${l}</span>${ts.map(t => `<button class="opt ${t === c.time ? 'on' : ''}" data-a="calTime" data-t="${t}">${hm(t)}</button>`).join('')}`).join('')}</div>
     <button class="cta" style="width:100%;margin:14px 0 0" data-a="calOk">Valider · ${dayLabel(c.date)}, ${hm(c.time)}</button>
