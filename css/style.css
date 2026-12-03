@@ -702,18 +702,17 @@ input{font:inherit}
 /* Prénoms longs ou composés : retour à la ligne dans la tuile (2 lignes max), coupure aux tirets et espaces d'abord */
 .travs .tv .nm{white-space:normal;text-overflow:clip;text-align:center;line-height:1.15;overflow-wrap:break-word;hyphens:auto;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
-/* Mon compte : jauges fidélité côte à côte, crédit */
+/* Mon compte : jauge Points Statut avec repères GV et Le Club, crédit */
 .prof > div{min-width:0}
-.ptsg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
-.pts{margin:0;font-size:10.5px;color:#B8C2D1;min-width:0}
-.pts span{display:block}
-.pts b{display:block;color:#fff;font-size:15px;font-weight:700;line-height:1.2}
-.pts .bar{position:relative;height:5px;border-radius:3px;background:#2B3648;margin-top:4px;overflow:visible}
-.pts .bar i{display:block;height:100%;border-radius:3px;background:var(--cyan)}
-.pts.st .bar i{background:var(--gold)}
+.pts{margin-top:8px;font-size:10.5px;color:#B8C2D1}
+.pts .pt-r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.pts .pt-r b{color:#fff;font-size:14px;font-weight:700;margin-right:2px}
+.pts .bar{position:relative;height:5px;border-radius:3px;background:#2B3648;margin-top:5px;overflow:visible}
+.pts .bar i{display:block;height:100%;border-radius:3px;background:var(--gold)}
 .pts .bar em{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;border-radius:1px}
-.pts small{display:block;margin-top:4px;font-size:9.5px;line-height:1.2;color:#8FA0B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pts small.pt-mk{color:#E9C46A}
+.pts .mk{position:relative;height:13px;margin-top:3px}
+.pts .mk small{position:absolute;top:0;font-size:9.5px;line-height:13px;white-space:nowrap;color:#E9C46A;transform:translateX(-3px)}
+.pts .mk small.c{color:#B8C2D1;transform:translateX(-50%)}
 .prof .prof-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .prof .prof-h .pl{margin-top:0}
 .scroll:has(> .credit-m){padding-bottom:104px}  /* le crédit reste au-dessus du bouton Billet */

@@ -564,19 +564,15 @@ function vAccount(){
   </div>`;
 }
 
-/* Jauges fidélité. Seuils statut publiés par SNCF : Grand Voyageur 1 500, Le Club 2 200 points Statut.
-   Le palier Prime (15 000) est simulé : le coût d'une récompense varie selon le trajet. */
+/* Jauge fidélité. Seuils statut publiés par SNCF : Grand Voyageur 1 500, Le Club 2 200 points Statut. */
 const fmt = n => Number(n).toLocaleString('fr-FR');
-const PTS = { prime: 11240, primeGoal: 15000, statut: 5240, statutMax: 6000, club: 2200 };
+const PTS = { prime: 11240, statut: 5240, statutMax: 6000, gv: 1500, club: 2200 };
 function gauges(){
-  const pc = (v, m) => Math.min(100, v / m * 100).toFixed(1) + '%';
-  return `<div class="ptsg">
-      <div class="pts"><span>Points Prime</span><b>${fmt(PTS.prime)}</b>
-        <div class="bar"><i style="width:${pc(PTS.prime, PTS.primeGoal)}"></i></div>
-        <small>Objectif ${fmt(PTS.primeGoal)} (simulé)</small></div>
-      <div class="pts st"><span>Points Statut</span><b>${fmt(PTS.statut)}</b>
-        <div class="bar"><i style="width:${pc(PTS.statut, PTS.statutMax)}"></i><em style="left:${pc(PTS.club, PTS.statutMax)}"></em></div>
-        <small class="pt-mk">Le Club dès ${fmt(PTS.club)}</small></div>
+  const pc = v => Math.min(100, v / PTS.statutMax * 100).toFixed(1) + '%';
+  return `<div class="pts">
+      <div class="pt-r"><span><b>${fmt(PTS.statut)}</b> Points Statut</span><span><b>${fmt(PTS.prime)}</b> Points Prime</span></div>
+      <div class="bar"><i style="width:${pc(PTS.statut)}"></i><em style="left:${pc(PTS.gv)}"></em><em style="left:${pc(PTS.club)}"></em></div>
+      <div class="mk"><small class="c" style="left:${pc(PTS.gv)}">GV ${fmt(PTS.gv)}</small><small style="left:${pc(PTS.club)}">Le Club ${fmt(PTS.club)}</small></div>
     </div>`;
 }
 
